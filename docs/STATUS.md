@@ -1,6 +1,6 @@
 # Project status and handoff notes
 
-The state of the project, and the context that isn't in the code, `CLAUDE.md` or the issue tracker. Last updated 2026-10-31 (BRAT test passed).
+The state of the project, and the context that isn't in the code, `CLAUDE.md` or the issue tracker. Last updated 2026-12-12 (Review Mode, the Hotkeys section and the drag trigger recorder merged).
 
 ## Where things stand
 
@@ -9,19 +9,22 @@ The state of the project, and the context that isn't in the code, `CLAUDE.md` or
   - The user knowingly accepted that git history exposes their commit email and `sample-document.md`, which contains real TTRPG session notes with player names.
   - Don't rewrite history or remove these without asking.
 - **v1 is complete:** every ticket of [Spec: Review Marks v1](https://github.com/gotsanity/review-marks/issues/18) (#19–#31) is merged through PR #32 and closed.
+- **Merged, not released:** Review Mode, the Hotkeys section and the drag trigger recorder, through [PR #52](https://github.com/gotsanity/review-marks/pull/52). It closed [the spec](https://github.com/gotsanity/review-marks/issues/43) and its tickets (#44–#51). All three ship in one release.
 - **Open issue:** [#34 Fix IDs sometimes does nothing (flaky on 1.7.4)](https://github.com/gotsanity/review-marks/issues/34), labelled `needs-triage`. It might be test noise, or a real timing bug where the sidebar acts on a stale parse.
 
 ## Next steps (the user's plan)
 
 1. ~~Test 0.1.0 with BRAT~~: **done 2026-10-31**. The user reports it works fine. Confirm whether a **real phone** was included; mobile was otherwise only tested in emulation.
 2. **Triage #34** if it shows up in real use.
-3. **Verify attestation on the next release:** it's the first one cut since the repo went public. Run `gh attestation verify main.js -R gotsanity/review-marks`.
-4. **Submit to the community directory** following "Before publishing" in `CLAUDE.md`. Recheck that the id `review-marks` is still free.
+3. **Cut the next release** by merging the release PR that release-please opens. It carries the three features from PR #52.
+4. **Verify attestation on that release:** it's the first one cut since the repo went public. Run `gh attestation verify main.js -R gotsanity/review-marks`.
+5. **Submit to the community directory** following "Before publishing" in `CLAUDE.md`. Recheck that the id `review-marks` is still free.
 
 ## Where decisions live
 
 - **The why behind every decision:** the closed map [Wayfinder: Review markup plugin v1 spec](https://github.com/gotsanity/review-marks/issues/1). Its "Decisions so far" links each closed decision ticket (#2–#16), and each resolution comment holds the full answer.
 - **What v1 does:** [Spec: Review Marks v1](https://github.com/gotsanity/review-marks/issues/18), with 70 user stories, implementation and testing decisions, and the out-of-scope list.
+- **Review Mode, the Hotkeys section and the drag trigger recorder:** the closed map [Wayfinder: Review Mode and hotkey settings](https://github.com/gotsanity/review-marks/issues/36) has the why (#37–#42), and [the spec](https://github.com/gotsanity/review-marks/issues/43) has the what. The PR #52 description lists the behaviour added beyond the spec.
 - **The storage format:** `docs/adr/0001-footnote-storage-format.md`.
 - **Vocabulary:** `GLOSSARY.md`. "Comment" replaced the old term "Instruction". The UI says "annotation" and "comment".
 - **Decisions made after the spec** are in the PR #32 description and its comments:
@@ -35,11 +38,14 @@ The state of the project, and the context that isn't in the code, `CLAUDE.md` or
   - the badge uses the highlight colour.
 - **Reference branches on GitHub** (throwaway, never merged):
   - `prototype/storage-format`: the B+ prototype and its README;
+  - `prototype/review-mode-selection` and `prototype/key-recorder`: the prototypes for the Review Mode map;
   - `research/*`: the research notes.
 
 ## Things that bite
 
-- **The Linux end-to-end CI job is non-blocking** (`continue-on-error`). CI's herbstluftwm tiles every Obsidian window to 1274x480, so layout-dependent specs are flaky there; table-cells r9 on 1.14.5 is the usual one. The mobile "above the keyboard" spec is skipped on Linux CI. Everything passes locally on Windows on 1.7.4 and 1.14.5. If you change this, see `ci.yml`.
+- **The Linux end-to-end CI job is non-blocking** (`continue-on-error`). CI's herbstluftwm tiles every Obsidian window to 1274x480, so layout-dependent specs are flaky there. The mobile "above the keyboard" spec is skipped on Linux CI. Everything passed locally on Windows on 1.7.4 and 1.15.0 when PR #52 was built. If you change this, see `ci.yml`. Known failures:
+  - table-cells r9, the usual one ("no paragraph on screen");
+  - review-mode, "opens the comment box on a double-clicked word in a cell" ("move target out of bounds"), seen once on PR #52. The short window is the likely cause, but nobody has confirmed it.
 - **End-to-end vault resets:** always use `resetVaultTo(files)` from `test/e2e/harness.ts`. wdio-obsidian-service's object-only `resetVault({...})` deletes `.obsidian` and Obsidian reloads default settings mid-test. A lint rule blocks the old call.
 - **Running a test Obsidian on Windows:**
   - Every launch re-points the `obsidian://` handler (`HKCU\Software\Classes\obsidian\shell\open\command`). The harness backs it up and restores it, but parallel runs once left it pointing at a deleted test build.
