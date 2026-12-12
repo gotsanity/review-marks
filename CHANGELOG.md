@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.2.0](https://github.com/gotsanity/review-marks/compare/0.1.0...0.2.0) (2026-12-12)
+
+
+### Features
+
+* add a Hotkeys settings section that lists every command and its hotkeys ([d6ca3f0](https://github.com/gotsanity/review-marks/commit/d6ca3f022276cbf062937b1f354637462e8017b6))
+* add Review Mode, turned on and off from the sidebar header, a command or the status bar ([ca7afda](https://github.com/gotsanity/review-marks/commit/ca7afda07614b07dd18cab97ffd2a63efda07238))
+* annotate a selection on release in Live Preview and Source mode in Review Mode ([0502bd9](https://github.com/gotsanity/review-marks/commit/0502bd9529e2f8bbfc8b9f1f9529a0b5ecd92cab))
+* annotate a selection on release in Live Preview table cells in Review Mode ([6877612](https://github.com/gotsanity/review-marks/commit/68776129a51d6b439481b4744c83e428ce025388))
+* annotate a selection on release in Reading view in Review Mode ([ddbbe3b](https://github.com/gotsanity/review-marks/commit/ddbbe3bc6d7cd55657d68ddefd61edfb4df63635))
+* Review Mode, Hotkeys section and drag trigger recorder ([542fee4](https://github.com/gotsanity/review-marks/commit/542fee4d225ebd44af53efb58b7d63173554b037))
+* set the annotate-on-drag trigger by pressing the keys ([0a5359b](https://github.com/gotsanity/review-marks/commit/0a5359b3863e3fdd3ed83c10f48f093c8fcd7c2f)), closes [#49](https://github.com/gotsanity/review-marks/issues/49)
+* show Review Marks hotkeys that another command also uses in red, naming the other commands ([1abfcd2](https://github.com/gotsanity/review-marks/commit/1abfcd2d9e6df119012d19c95a575fd79be16545))
+
+
+### Bug Fixes
+
+* annotate in Reading view in popout windows, starting only from the note text ([1551e28](https://github.com/gotsanity/review-marks/commit/1551e28ed80b1e354c66cc97cdf691db27d70ff9))
+* clear a pending Review Mode release before scheduling the next ([c00bfc0](https://github.com/gotsanity/review-marks/commit/c00bfc09a859a614ea6522bb2cbd4ee01222a202))
+* save only the drag trigger keys held at the same moment ([aae23cd](https://github.com/gotsanity/review-marks/commit/aae23cd9306df809984b128f3afb9f9e786f703d))
+* write the Hotkeys section's buttons and tooltips in sentence case ([18d301a](https://github.com/gotsanity/review-marks/commit/18d301ad0d22fa0eb9dd638dd011a758bf1edc46))
+
 ## 0.1.0 (2026-10-30)
 
 
