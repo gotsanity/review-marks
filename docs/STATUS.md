@@ -43,9 +43,11 @@ The state of the project, and the context that isn't in the code, `CLAUDE.md` or
 
 ## Things that bite
 
-- **The Linux end-to-end CI job is non-blocking** (`continue-on-error`). CI's herbstluftwm tiles every Obsidian window to 1274x480, so layout-dependent specs are flaky there. The mobile "above the keyboard" spec is skipped on Linux CI. Everything passed locally on Windows on 1.7.4 and 1.15.0 when PR #52 was built. If you change this, see `ci.yml`. Known failures:
+- **The Linux end-to-end CI job is non-blocking** (`continue-on-error`). CI's herbstluftwm tiles every Obsidian window to 1274x480, so layout-dependent specs are flaky there. The mobile "above the keyboard" spec is skipped on Linux CI. Everything passed locally on Windows on 1.7.4 and 1.15.0 when PR #52 was built. The specs below also passed there on 1.15.1 on 2026-12-12. If you change this, see `ci.yml`. Failures seen on CI, which differ from run to run:
   - table-cells r9, the usual one ("no paragraph on screen");
-  - review-mode, "opens the comment box on a double-clicked word in a cell" ("move target out of bounds"), seen once on PR #52. The short window is the likely cause, but nobody has confirmed it.
+  - review-mode, "opens the comment box on a double-clicked word in a cell" and "ignores a selection in the footnote list" ("move target out of bounds"). The short window is the likely cause, but nobody has confirmed it;
+  - move-comments, "move-comments-to-end-of-note" on the "end of section" note (wrong top line). Also probably the short window, also unconfirmed;
+  - drag-recorder, any test that reads the field right after the trigger is stored ("Ctrl + Alt…" instead of "Ctrl + Alt"). This is a race in the spec: `SettingsStore.update` changes the value before the file is written, and the field redraws after. The spec should wait for the field's text.
 - **End-to-end vault resets:** always use `resetVaultTo(files)` from `test/e2e/harness.ts`. wdio-obsidian-service's object-only `resetVault({...})` deletes `.obsidian` and Obsidian reloads default settings mid-test. A lint rule blocks the old call.
 - **Running a test Obsidian on Windows:**
   - Every launch re-points the `obsidian://` handler (`HKCU\Software\Classes\obsidian\shell\open\command`). The harness backs it up and restores it, but parallel runs once left it pointing at a deleted test build.
